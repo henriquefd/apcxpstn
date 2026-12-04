@@ -1,0 +1,187 @@
+/* ---------- peças compartilhadas pelas cenas ---------- */
+h1,h2,h3,p{margin:0;font:inherit}
+
+/* prédio em elevação */
+.bld .win{fill:rgba(255,255,255,.22);stroke:var(--fg);stroke-width:1.6}
+.bld .win-hi{stroke-width:2.2}
+#halo{fill:none;stroke:var(--marker);stroke-width:3}
+
+/* trilho das 4 etapas */
+.st-dot{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border:3px solid var(--fg);border-radius:50%;
+  display:grid;place-items:center;font-size:30px;font-weight:800;font-stretch:100%;background:var(--paper);color:var(--ink)}
+.st-dot.on{background:var(--marker);border-color:var(--ink)}
+.st-lb{position:absolute;width:380px;margin-left:-190px;text-align:center}
+.st-lb .nm{font-size:30px;font-weight:700;font-stretch:104%;line-height:1.1}
+.st-lb .sb{font-size:20px;font-stretch:92%;color:var(--fg2);margin-top:6px;font-weight:500}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;padding:6px 12px 7px;background:var(--marker);color:var(--ink);
+  font-size:19px;font-weight:720;font-stretch:96%;border-radius:3px;white-space:nowrap}
+.pin::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--marker)}
+.seal{position:absolute;padding:5px 12px 6px;border:2.5px solid var(--red);color:var(--red);font-size:18px;font-weight:780;font-stretch:96%;
+  border-radius:3px;background:var(--paper);white-space:nowrap;transform:rotate(-6deg)}
+
+/* painéis de detalhe */
+.big-n{font-size:220px;font-weight:840;font-stretch:112%;line-height:.8;letter-spacing:-.05em}
+.bul{display:flex;gap:22px;align-items:flex-start;font-size:33px;font-weight:520;line-height:1.25;font-stretch:100%}
+.bul .ic{width:40px;height:40px;flex:0 0 40px;margin-top:-1px}
+.bul.ok .ic{color:var(--green)} .bul.no .ic{color:var(--red)}
+
+/* fichas (apartamentos na avenida) */
+.chip{position:absolute;width:390px;margin-left:-195px;padding:14px 18px 15px;border:1.6px solid var(--fg);border-radius:3px;background:rgba(255,255,255,.4)}
+.chip b{display:block;font-size:24px;font-weight:720;font-stretch:100%}
+.chip span{display:block;font-size:19px;color:var(--fg2);font-stretch:94%;margin-top:3px;font-weight:500}
+.chip.us{background:var(--marker);border-color:var(--ink);color:var(--ink)}
+.chip.us span{color:#5b5320}
+.chip.none{border-style:dashed;border-color:var(--line);color:var(--fg3);text-align:center;background:none}
+
+/* janela de navegador desenhada */
+.browser{border:2px solid var(--fg);border-radius:6px;background:rgba(255,255,255,.55);overflow:hidden}
+.browser .bar{height:52px;border-bottom:2px solid var(--fg);display:flex;align-items:center;gap:10px;padding:0 18px}
+.browser .bar i{width:13px;height:13px;border-radius:50%;border:2px solid var(--fg)}
+.browser .url{margin-left:16px;flex:1;height:32px;border:1.5px solid var(--line);border-radius:16px;font-size:18px;line-height:29px;padding-left:16px;color:var(--fg2)}
+.kv{display:grid;grid-template-columns:150px 1fr;row-gap:9px;font-size:21px;line-height:1.3}
+.kv dt{color:var(--fg2);font-stretch:94%}
+.kv dd{margin:0;font-weight:600}
+.btn-mock{display:inline-block;padding:14px 30px 15px;background:var(--ink);color:var(--paper);font-size:24px;font-weight:700;border-radius:4px}
+
+/* passos horizontais */
+.step{position:absolute;width:360px}
+.step .ic{width:96px;height:96px;stroke-width:1.3}
+.step h3{font-size:36px;font-weight:700;font-stretch:104%;line-height:1.12;margin-top:22px}
+
+/* pontos de dados */
+.dots{position:absolute;display:flex;flex-wrap:wrap;gap:5px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.6px solid var(--fg);display:block}
+.dots i.g{background:var(--green);border-color:var(--green)}
+.dots i.k{background:var(--ink);border-color:var(--ink)}
+.dots.sm{gap:6px}.dots.sm i{width:12px;height:12px}
+
+/* tabelas comparativas */
+.cmp{position:absolute;display:grid;column-gap:0;row-gap:0}
+.cmp .h{padding:0 0 18px;border-bottom:2px solid var(--fg)}
+.cmp .rk{font-size:22px;color:var(--fg2);font-stretch:94%;font-weight:560;padding:26px 30px 26px 0;border-bottom:1.5px solid var(--line)}
+.cmp .c{padding:24px 30px 24px 0;border-bottom:1.5px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+.cmp .c .ic{width:34px;height:34px;flex:0 0 34px;margin-top:2px}
+.cmp .c b{display:block;font-size:30px;font-weight:700;line-height:1.15}
+.cmp .c span{display:block;font-size:22px;color:var(--fg2);margin-top:5px;line-height:1.3}
+
+/* régua de dias */
+.ruler-d{position:absolute;font-size:18px;font-weight:600;color:var(--fg2);width:60px;margin-left:-30px;text-align:center}
+.ev{position:absolute;width:330px}
+.ev b{display:block;font-size:30px;font-weight:740;line-height:1.1}
+.ev span{display:block;font-size:22px;color:var(--fg2);margin-top:6px;line-height:1.3}
+
+/* takeaway */
+.take{position:absolute;width:500px}
+.take h3{font-size:52px;font-weight:760;font-stretch:108%;line-height:1.05;letter-spacing:-.015em}
+.take p{font-size:29px;color:var(--fg2);margin-top:16px;line-height:1.35}
+.take .bar{height:6px;width:80px;background:var(--fg);margin-bottom:26px}
+
+/* calendário (etapa 2) */
+.cal{position:absolute}
+.cal .mh{position:absolute;font-size:17px;font-weight:620;color:var(--fg3);text-align:center}
+.cal .yr{position:absolute;font-size:26px;font-weight:760;font-stretch:104%}
+.cal .cell{position:absolute;border:1.2px solid var(--line);border-radius:3px}
+.ph{position:absolute;border-radius:4px;display:flex;align-items:center;padding:0 14px;font-size:19px;font-weight:700;font-stretch:92%;white-space:nowrap;overflow:hidden;color:#fff}
+.ph.y{background:var(--marker);color:var(--ink)}
+.ph.k{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 9px);border:2px solid var(--ink);color:var(--ink)}
+.ph.k span{background:var(--paper);padding:2px 6px;border-radius:2px}
+.ph.o{background:var(--orange)}
+.ph.b{background:var(--ink)}
+.ph.d{background:repeating-radial-gradient(circle at 4px 4px,var(--ink) 0 2px,transparent 2.5px 100%) 0 0/10px 10px;border:2px solid var(--ink);color:var(--ink)}
+.ph.d span{background:var(--paper);padding:2px 6px;border-radius:2px}
+.ph.g{background:var(--green)}
+.ph.v{background:#5A4FCF}
+.ph.r{background:#C2416B}
+.ph.gh{background:repeating-linear-gradient(-45deg,var(--green) 0 2px,transparent 2px 9px);border:2px solid var(--green);color:var(--green)}
+.ph.gh span{background:var(--paper);padding:2px 6px;border-radius:2px}
+.ph.g2{background:#0F5A39}
+
+/* dúvidas (etapa 3) */
+.qmark{position:absolute;font-size:150px;font-weight:880;font-stretch:118%;line-height:.8;color:var(--ink);background:var(--marker);
+  width:150px;height:150px;display:grid;place-items:center;border-radius:2px}
+.qbig{position:absolute;font-size:92px;font-weight:780;font-stretch:110%;line-height:1.02;letter-spacing:-.02em}
+.qprog{position:absolute;display:flex;gap:8px;align-items:center;font-size:18px;font-weight:600;color:var(--fg2)}
+.qprog i{width:26px;height:8px;border:1.5px solid var(--fg);display:block}
+.qprog i.done{background:var(--fg)} .qprog i.now{background:var(--marker);border-color:var(--ink)}
+.col-h{font-size:22px;font-weight:650;color:var(--fg2);font-stretch:94%;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.col-h .ic{width:26px;height:26px}
+.risk{display:flex;gap:5px;margin-top:16px}
+.risk i{width:46px;height:10px;border:1.5px solid var(--fg);display:block}
+.risk i.r{background:var(--red);border-color:var(--red)} .risk i.a{background:#E8A23A;border-color:#E8A23A} .risk i.g{background:var(--green);border-color:var(--green)}
+.token{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;display:grid;place-items:center}
+.token .ic{width:62px;height:62px;stroke-width:1.8}
+.token.p{background:var(--ink);color:var(--paper)}
+.token.k{background:var(--marker);color:var(--ink)}
+.slot{position:absolute;text-align:center}
+
+/* etapa 3: peças novas */
+.qnum{font-size:760px;font-weight:840;font-stretch:118%;line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--line);pointer-events:none}
+.nope .nic{position:relative;width:116px;height:116px;display:grid;place-items:center;border:2px solid var(--fg);border-radius:50%}
+.nope .nic .ic{width:58px;height:58px;stroke-width:1.4}
+.nope .xx{position:absolute;left:-8px;top:-8px;width:132px;height:132px;overflow:visible}
+.slot3{position:absolute;border:2px dashed var(--line);border-radius:12px}
+.card3{position:absolute}
+.card3 > .ic{width:56px;height:56px;stroke-width:1.4}
+.card3 h3{font-size:34px;font-weight:720;font-stretch:104%;line-height:1.12;margin:18px 0 10px}
+.card3 p{font-size:26px;line-height:1.36;color:var(--fg2)}
+.nd{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid var(--fg);background:var(--paper);
+  display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--fg)}
+.nl{position:absolute;width:250px;margin-left:-125px;text-align:center}
+.nl b{display:block;font-size:27px;font-weight:720;line-height:1.15}
+.nl span{display:block;font-size:20px;color:var(--fg2);margin-top:6px;line-height:1.3}
+.icard{display:flex;flex-direction:column;align-items:center;gap:14px;width:200px;text-align:center;font-size:25px;font-weight:600;line-height:1.2}
+.icard .ic{width:66px;height:66px;stroke-width:1.4}
+.mv{position:absolute;padding:26px 30px;border:1.6px solid var(--line);border-radius:4px;background:rgba(255,255,255,.3)}
+.mv .q{display:block;font-size:34px;font-weight:650;font-stretch:102%;line-height:1.2;max-width:600px}
+.mv .ans{font-size:24px;color:var(--fg2);margin-top:14px;max-width:560px}
+.mv .stamp{position:absolute;right:26px;bottom:22px}
+
+/* ---------- revisão de 04/12: cartório, chaves de posse, brilho, prints ---------- */
+/* mês de cartório: espera do registro (borda dupla, como um documento) */
+.ph.ct{background:var(--paper);border:2px solid var(--ink);color:var(--ink);padding:0 10px;
+  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px var(--ink)}
+/* chave de posse: preta = apartamento, dourada = a casa */
+.key{position:relative;display:inline-block;flex:0 0 auto;vertical-align:middle}
+.key .kico{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.key-ap .kico circle{stroke:#15181E} .key-ap .kico path{fill:#15181E}
+.key-casa .kico circle{stroke:#D9A21B} .key-casa .kico path{fill:#D9A21B}
+.key-casa .kico{filter:drop-shadow(0 0 5px rgba(242,180,22,.55))}
+.spk{position:absolute;overflow:visible;pointer-events:none;fill:#F2B416;stroke:#B07A06;stroke-width:.8;stroke-linejoin:round}
+/* marcador no fim de um período do calendário */
+.pinm .pm-stem{position:absolute;left:26px;top:0;width:2px;height:62px;background:var(--ink)}
+.pinm .pm-b{position:absolute;left:0;top:58px;width:54px;height:54px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center}
+.pinm .pm-b.casa{border-color:#D9A21B;box-shadow:0 0 0 5px rgba(242,180,22,.22)}
+/* trilho: quem conduz cada etapa */
+.st-lg{margin-top:12px;height:64px;display:flex;justify-content:center;align-items:center}
+.rl-ic{display:inline-flex;gap:10px;align-items:center;font-size:22px;font-weight:650;color:var(--fg2);font-stretch:96%}
+.rl-ic.big{font-size:32px;gap:16px;color:var(--fg)}
+/* prints dos sites */
+.shotw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.hl{position:absolute;display:block;background:var(--marker);mix-blend-mode:multiply;border-radius:2px;transform-origin:0 50%}
+/* encerramento */
+.fz-disc{position:absolute;inset:36px;border-radius:50%;background:var(--marker)}
+.fz-f{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fz-fill{fill:#FBFCFD}
+.fz-line{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pinm .pm-l{position:absolute;right:64px;top:72px;padding:3px 9px 4px;font-size:17px;font-weight:700;line-height:1.1;white-space:nowrap;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:4px}
+.pinm .pm-l.casa{border-color:#D9A21B;color:#8A6200;box-shadow:0 0 0 4px rgba(242,180,22,.18)}
+
+/* ---------- etapa 3: as duas duplas (venda em tinta, aluguel em violeta) ---------- */
+:root{--rent:#5B4BC8;--gold:#F2B416;--gold-d:#B07A06}
+.violet{color:var(--rent)} .gold{color:var(--gold-d)}
+.stroke.vl{stroke:var(--rent)} .stroke.gd{stroke:#D9A21B}
+.ph.al{background:var(--rent)}
+.ph.al2{background:repeating-linear-gradient(-45deg,var(--rent) 0 2px,transparent 2px 9px);border:2px solid var(--rent);color:var(--rent)}
+.ph.al2 span{background:var(--paper);padding:2px 6px;border-radius:2px}
+.ph.an{background:var(--paper);border:2px dashed var(--rent);color:var(--rent);padding:0 10px}
+.ph.rq{background:var(--paper);border:2px dashed var(--fg3);color:var(--fg2)}
+.ph.cs{background:var(--gold);color:var(--ink)}
+.grpb{position:absolute;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink);color:var(--ink)}
+.grpb.al{border-color:var(--rent);color:var(--rent)}
+.grpb .ic{width:56%;height:56%;stroke-width:2}
+.rbadge{position:absolute;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:2px solid var(--ink);color:var(--ink)}
+.rbadge.casa{border-color:#D9A21B;box-shadow:0 0 0 4px rgba(242,180,22,.2)}
+.rbadge .ic{width:24px;height:24px;stroke-width:2}
+.dframe{position:absolute;border:3px solid #D9A21B;border-radius:14px;box-shadow:0 0 0 7px rgba(242,180,22,.16)}
+.cal .lane{position:absolute;width:26px;height:26px;color:var(--fg3);stroke-width:1.8}
+.ph.rqp{background:rgba(91,75,200,.1);border:2px dashed var(--rent);color:var(--rent)}
