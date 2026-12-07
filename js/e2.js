@@ -194,9 +194,9 @@ const PH = [
     no: ['Depois, mais um mês de cartório, em agosto, agora pro registro da venda.', 'Só no fim dele a Caixa paga: quita o nosso financiamento, devolve a entrada do Alex e da Deise e sobram os R$ 80 mil.'] },
   { k: 'casa', c: 'gh', r: 1, m: 8, n: 3, lb: 'Financiamento da casa', dt: 'set–nov/27', t: 'A nossa casa', d: 'Agora nós somos os compradores esperando a Caixa: mais uns 3 meses.',
     no: ['Com o dinheiro na mão, a gente compra a nossa casa. Só que agora nós somos os compradores esperando a Caixa.', 'De novo, uns três meses: setembro, outubro e novembro.'] },
-  { k: 'cart3', c: 'ct', r: 1, m: 11, n: 1, lb: 'Cartório', dt: 'dez/27', t: 'Cartório: registro da casa', d: 'Dezembro é só a espera do registro. A chave da casa vem no fim do mês: praticamente 1º de janeiro de 2028.',
-    d2: 'Dezembro é só a espera do registro. A chave da casa vem no fim do mês: praticamente 1º de janeiro de 2029.',
-    no: ['E dezembro é o cartório da casa: o mês de espera do registro.', 'Ou seja, a chave da casa não vem em dezembro: vem no fim dele, praticamente 1º de janeiro de 2028. Aí sim a gente se muda e começa a pagar as parcelas dela.'] },
+  { k: 'cart3', c: 'ct', r: 1, m: 11, n: 1, lb: 'Cartório', dt: 'dez/27', t: 'Cartório: registro da casa', d: 'Dezembro é só a espera do registro. A chave da casa vem no fim do mês, na virada pra janeiro de 2028.',
+    d2: 'Dezembro é só a espera do registro. A chave da casa vem no fim do mês, na virada pra janeiro de 2029.',
+    no: ['E dezembro é o cartório da casa: o mês de espera do registro.', 'Ou seja, a chave da casa não vem em dezembro: vem no fim dele, na virada pra janeiro de 2028. Aí sim a gente se muda e começa a pagar as parcelas dela.'] },
 ];
 const bx = (m) => CX0 + m * CW + 3, bw = (n) => n * CW - 6, by = (r) => RY[r] + 18, bend = (m) => CX0 + m * CW; // bend: divisa entre meses
 const INF = (cls, dt, t, d, sw) => `<div class="abs inf ${cls}" style="${S(CX0, 700, 1500)};display:flex;gap:40px;align-items:flex-start">
@@ -220,11 +220,11 @@ scene({
     <div class="ph bar o b-mor2" style="${S(bx(0), by(2), bw(2), 60)}"><span>Morando</span></div>
     ${INF('i-vazio', 'Plano A', 'Vender rápido', 'Vamos pintar o calendário, um bloco por vez. Cada cor é uma fase.')}
     ${PH.map((p) => INF('i-' + p.k, p.dt, p.t, p.d, p.c)).join('')}
-    ${INF('i-fimA', '2027 tomado', 'Mesmo vendendo no 1º dia de posse', 'O dinheiro entra no fim de agosto de 2027 e a chave da casa só vem em 1º de janeiro de 2028.')}
+    ${INF('i-fimA', '2027 tomado', 'Mesmo vendendo no 1º dia de posse', 'O dinheiro entra no fim de agosto de 2027 e a chave da casa só vem em janeiro de 2028.')}
     ${INF('i-B', 'Plano B', 'O mesmo caminho, com 1 ano no meio', 'Da venda em diante, tudo pula pra 2028. Abre um espaço de 12 meses em 2027.')}
     ${INF('i-mor', 'mar/27–fev/28', '12 meses morando no apartamento', 'No lugar do aluguel, pagamos a parcela. Depois disso, colocamos à venda.', 'o')}
     ${PH.slice(3).map((p) => INF('i2-' + p.k, p.dt.replace('/27', '/28'), p.t, p.d2 || p.d, p.c)).join('')}
-    ${INF('i-fimB', 'Tudo 1 ano depois', 'Dinheiro no fim de ago/28, chave da casa em 1º de jan/29', 'Exatamente o mesmo caminho do plano A, um ano mais tarde.')}
+    ${INF('i-fimB', 'Tudo 1 ano depois', 'Dinheiro no fim de ago/28, chave da casa em jan/29', 'Exatamente o mesmo caminho do plano A, um ano mais tarde.')}
     ${KEYPIN('mk-ap', bend(2), 1, 'ap')}
     ${KEYPIN('mk-a1', bend(8), 1, 'money')}
     ${KEYPIN('mk-a2', bend(12), 1, 'casa')}
@@ -232,11 +232,11 @@ scene({
     ${KEYPIN('mk-b2', bend(12), 2, 'casa')}
     <div class="abs sideA" style="${S(1520, 300, 290)}">
       <div class="sa1" style="margin-bottom:26px"><div class="t-xs">fim de ago/27</div><div class="t-m" style="font-size:30px"><b>dinheiro na mão</b></div></div>
-      <div class="sa2"><div class="t-xs">1º de jan/28</div><div class="t-m" style="font-size:30px;display:flex;gap:10px;align-items:center"><b>chave da casa</b>${G.key('casa', 34)}</div></div>
+      <div class="sa2"><div class="t-xs">jan/28</div><div class="t-m" style="font-size:30px;display:flex;gap:10px;align-items:center"><b>chave da casa</b>${G.key('casa', 34)}</div></div>
     </div>
     <div class="abs sideB" style="${S(1520, 418, 290)}">
       <div class="sb1" style="margin-bottom:26px"><div class="t-xs">fim de ago/28</div><div class="t-m" style="font-size:30px"><b>dinheiro na mão</b></div></div>
-      <div class="sb2"><div class="t-xs">1º de jan/29</div><div class="t-m" style="font-size:30px;display:flex;gap:10px;align-items:center"><b>chave da casa</b>${G.key('casa', 34)}</div></div>
+      <div class="sb2"><div class="t-xs">jan/29</div><div class="t-m" style="font-size:30px;display:flex;gap:10px;align-items:center"><b>chave da casa</b>${G.key('casa', 34)}</div></div>
     </div>
   `,
   build(B) {
@@ -261,8 +261,8 @@ scene({
     }, p.no));
     B.beat('fim de ago/27: dinheiro na mão', (t) => { pin(t, '.mk-a1', 0); A.rise(t, '.sa1', 0.2, { x: 20, y: 0 }); },
       ['Juntando tudo, o plano A fica assim.', 'O dinheiro da venda entra no fim de agosto de 2027...']);
-    B.beat('1º jan/28: chave da casa', (t) => { pin(t, '.mk-a2', 0); A.rise(t, '.sa2', 0.2, { x: 20, y: 0 }); },
-      ['...e a chave da casa, a dourada, só vem no fim de dezembro: praticamente 1º de janeiro de 2028. Dezembro inteiro é espera de cartório.']);
+    B.beat('jan/28: chave da casa', (t) => { pin(t, '.mk-a2', 0); A.rise(t, '.sa2', 0.2, { x: 20, y: 0 }); },
+      ['...e a chave da casa, a dourada, só vem no fim de dezembro, na virada pra janeiro de 2028. Dezembro inteiro é espera de cartório.']);
     B.beat('a conclusão do plano A', (t) => { info(t, '.i-fimA', 0.25); B.retitle(t, 'Plano A: 2027 inteiro', 0); },
       ['Ou seja: mesmo vendendo no primeiro dia de posse, 2027 fica inteiro tomado, e a gente só se muda em 2028.']);
     // ---- plano B: tudo da venda em diante desce uma linha
@@ -276,15 +276,15 @@ scene({
     B.beat('12 meses morando no apartamento', (t) => { paint(t, '.b-mor1', 0); paint(t, '.b-mor2', 0.75); info(t, '.i-mor', 0.3); },
       ['Nesse espaço entram os 12 meses morando no apartamento: de março de 2027 a fevereiro de 2028.', 'Nesse ano a gente para de pagar aluguel e paga a parcela do financiamento no lugar.', 'Só depois disso o apartamento vai à venda.']);
     const bn = [['Daí pra frente é exatamente o mesmo caminho do plano A, só que um ano depois:', 'venda em março e abril de 2028;'], ['o comprador esperando a Caixa de maio a julho;'], ['o cartório da venda em agosto, com o dinheiro no fim do mês;'],
-      ['o financiamento da nossa casa de setembro a novembro;'], ['e o cartório da casa em dezembro, com a chave em 1º de janeiro de 2029.']];
+      ['o financiamento da nossa casa de setembro a novembro;'], ['e o cartório da casa em dezembro, com a chave em janeiro de 2029.']];
     PH.slice(3).forEach((p, i) => B.beat(`${p.lb} em 2028`, (t) => {
       t.fromTo('.b-' + p.k, { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 0);
       info(t, '.i2-' + p.k, 0.2);
     }, bn[i]));
     B.beat('fim de ago/28: dinheiro na mão', (t) => { pin(t, '.mk-b1', 0); A.rise(t, '.sb1', 0.2, { x: 20, y: 0 }); },
       ['No plano B, então: o dinheiro da venda entra no fim de agosto de 2028...']);
-    B.beat('1º jan/29: chave da casa', (t) => { pin(t, '.mk-b2', 0); A.rise(t, '.sb2', 0.2, { x: 20, y: 0 }); },
-      ['...e a chave da casa fica pra 1º de janeiro de 2029.']);
+    B.beat('jan/29: chave da casa', (t) => { pin(t, '.mk-b2', 0); A.rise(t, '.sb2', 0.2, { x: 20, y: 0 }); },
+      ['...e a chave da casa fica pra janeiro de 2029.']);
     B.beat('a conclusão do plano B', (t) => { info(t, '.i-fimB', 0.25); B.retitle(t, 'Plano B: 2027 e 2028', 0); },
       ['Tudo exatamente um ano depois do plano A.']);
     shine(B);
@@ -354,7 +354,7 @@ scene({
     <h1 class="abs t-l ttl" style="${S(120, 96, 1500)}">Comparando os dois</h1>
     <div class="cmp tb" style="${S(120, 260, 1680)};grid-template-columns:440px 1fr 1fr">
       <div class="h"></div><div class="h t-m"><b>Plano A</b> <span class="t-s">vender rápido</span></div><div class="h t-m"><b>Plano B</b> <span class="t-s">morar 1 ano</span></div>
-      ${[[G.ic('banknote', '', 'width:38px;height:38px'), 'Dinheiro na mão', 'fim de ago/2027', 'fim de ago/2028'], [G.key('casa', 40), 'Chave da casa', '1º de jan/2028', '1º de jan/2029'],
+      ${[[G.ic('banknote', '', 'width:38px;height:38px'), 'Dinheiro na mão', 'fim de ago/2027', 'fim de ago/2028'], [G.key('casa', 40), 'Chave da casa', 'jan/2028', 'jan/2029'],
          [G.ic('sofa', '', 'width:38px;height:38px'), 'Morando no apartamento', '0 meses', '12 meses'], [G.ic('piggy-bank', '', 'width:38px;height:38px'), 'Lucro da venda', 'R$ 80 mil', 'R$ 80 mil']].map((r, i) =>
         `<div class="rk r${i}" style="display:flex;gap:16px;align-items:center;font-size:28px;color:var(--fg)">${r[0]}${r[1]}</div><div class="c r${i}"><b style="font-size:40px">${r[2]}</b></div><div class="c r${i}"><b style="font-size:40px">${r[3]}</b></div>`).join('')}
     </div>
@@ -362,7 +362,7 @@ scene({
   `,
   build(B) {
     B.enter((t) => { A.title(t, '.ttl', 0); A.rise(t, '.cmp .h', 0.2, { st: 0.1 }); gsap.set('.rk,.c,.fn', { autoAlpha: 0 }); }, ['Resumindo em números:']);
-    const n = [['Dinheiro na mão: fim de agosto de 2027 no plano A, fim de agosto de 2028 no plano B.'], ['Chave da casa: 1º de janeiro de 2028 contra 1º de janeiro de 2029.'], ['Tempo morando no apartamento: zero contra 12 meses.'], ['E o lucro da venda é o mesmo, uns R$ 80 mil, se o preço de venda for o mesmo.']];
+    const n = [['Dinheiro na mão: fim de agosto de 2027 no plano A, fim de agosto de 2028 no plano B.'], ['Chave da casa: janeiro de 2028 contra janeiro de 2029.'], ['Tempo morando no apartamento: zero contra 12 meses.'], ['E o lucro da venda é o mesmo, uns R$ 80 mil, se o preço de venda for o mesmo.']];
     ['quando o dinheiro entra', 'quando vem a chave da casa', 'tempo morando no apartamento', 'o lucro'].forEach((l, i) => B.beat(l, (t) => { A.rise(t, B.qa('.r' + i), 0, { st: 0.12, y: 24 }); if (i === 3) A.fade(t, '.fn', 0.4); }, n[i]));
     shine(B);
   },
