@@ -22,8 +22,7 @@ const ORB = [[-150, 'banknote'], [-108, 'coins'], [-66, 'building-2'], [-24, 'ke
 scene({
   id: 'fim', etapa: 'Fim', title: 'Agora é cruzar os dedos',
   html: `
-    <h1 class="abs t-hero ttl" style="${S(116, 300, 900)};font-size:136px">Agora é<br>cruzar<br>os dedos.</h1>
-    <p class="abs t-m dim2 sb" style="${S(124, 770, 760)}">Obrigado por ouvirem.</p>
+    <h1 class="abs t-hero ttl" style="${S(116, 340, 900)};font-size:136px">Agora é<br>cruzar<br>os dedos.</h1>
     <div class="abs fz" style="${S(FZ.x - 300, FZ.y - 300, 600, 600)}">
       <div class="fz-disc"></div>
       <svg class="fz-f" viewBox="0 0 72 72">
@@ -36,7 +35,6 @@ scene({
       const inner = ic === 'key-ap' ? G.key('ap', 58) : ic === 'key-casa' ? G.key('casa', 66) : G.ic(ic, '', `width:58px;height:58px;stroke-width:1.5${ic === 'banknote' || ic === 'coins' || ic === 'piggy-bank' ? ';color:var(--green)' : ic === 'sparkles' ? ';color:#D9A21B' : ''}`);
       return `<div class="abs orb orb${i}" style="${S(x - 40, y - 40, 80, 80)};display:grid;place-items:center">${inner}</div>`;
     }).join('')}
-    <div class="abs t-xs cred" style="${S(124, 1000, 760)}">ícone dos dedos cruzados: OpenMoji, CC BY-SA 4.0</div>
   `,
   build(B) {
     gsap.set('.fz-fill', { autoAlpha: 0 });
@@ -44,9 +42,9 @@ scene({
       A.pop(t, '.fz-disc', 0, { from: 0.2, d: 0.9, ease: 'back.out(1.6)' });
       A.draw(t, '.fz-line', 0.35, { d: 1.2, st: 0.12 });
       t.to('.fz-fill', { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, 1.3);
-      A.title(t, '.ttl', 0.5); A.lines(t, '.sb', 1.3); A.fade(t, '.cred', 1.8);
+      A.title(t, '.ttl', 0.5);
       A.pop(t, B.qa('.orb'), 1.4, { from: 0, st: 0.09, ease: 'back.out(2.2)' });
-    }, ['E é isso. Agora é cruzar os dedos pro dia 9 passar sem lance, e no dia 14 a gente age rápido.', 'Obrigado por ouvirem. Alguma dúvida?']);
+    }, ['E é isso. Agora é cruzar os dedos pro dia 9 passar sem lance, e no dia 14 a gente age rápido.', 'Alguma dúvida?']);
     // vida em volta: os ícones flutuam, a mão balança de leve e a chave da casa brilha
     B.ambient(() => {
       const tl = gsap.timeline();

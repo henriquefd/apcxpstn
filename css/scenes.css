@@ -185,3 +185,18 @@ h1,h2,h3,p{margin:0;font:inherit}
 .dframe{position:absolute;border:3px solid #D9A21B;border-radius:14px;box-shadow:0 0 0 7px rgba(242,180,22,.16)}
 .cal .lane{position:absolute;width:26px;height:26px;color:var(--fg3);stroke-width:1.8}
 .ph.rqp{background:rgba(91,75,200,.1);border:2px dashed var(--rent);color:var(--rent)}
+
+/* plano D: barrinha que empurra a compra da casa pra frente */
+.slw{pointer-events:auto}
+.al-rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;margin:8px 0 0;background:transparent;cursor:pointer}
+.al-rng:focus{outline:none}
+.al-rng::-webkit-slider-runnable-track{height:16px;border-radius:2px;
+  background:linear-gradient(var(--fg),var(--fg)) 0 50%/100% 2px no-repeat,
+             repeating-linear-gradient(90deg,var(--fg3) 0 1.5px,transparent 1.5px calc((100% - 1.5px) / 11)) 13.25px 0/calc(100% - 26.5px) 100% no-repeat}
+.al-rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-6px;border-radius:50%;
+  background:var(--gold);border:2.5px solid var(--ink);box-shadow:0 0 0 6px rgba(242,180,22,.22);transition:box-shadow .2s}
+.al-rng:hover::-webkit-slider-thumb,.al-rng:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(242,180,22,.3)}
+.al-rng::-moz-range-track{height:2px;background:var(--fg)}
+.al-rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);border:2.5px solid var(--ink)}
+.sl-ends{display:flex;justify-content:space-between;margin-top:2px}
+.sl-out{margin-top:12px}

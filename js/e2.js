@@ -56,7 +56,7 @@ scene({
 const PLAN4 = [
   ['A', 'Vender rápido', 'coloca à venda assim que tiver a posse', 210, 240, ''],
   ['B', 'Morar 1 ano', 'mora 12 meses e só depois coloca à venda', 800, 240, ''],
-  ['C', 'Morar 1 ano', 'mora 12 meses e depois coloca pra alugar', 210, 590, 'v'],
+  ['C', 'Morar 1 ano', 'mora pouco mais de 1 ano e depois coloca pra alugar', 210, 590, 'v'],
   ['D', 'Alugar logo', 'coloca pra alugar assim que tiver a posse', 800, 590, 'v'],
 ];
 const chainBox = (ic, tx, cls) => `<div class="box ${cls}" style="padding:14px 22px;display:flex;gap:14px;align-items:center">${G.ic(ic, '', 'width:34px;height:34px')}<span class="t-m" style="font-size:28px;white-space:nowrap">${tx}</span></div>`;
@@ -95,7 +95,7 @@ scene({
     B.beat('na venda: vender e receber', (t) => { A.rise(t, B.qa('.cv > *'), 0, { x: -30, y: 0, st: 0.12 }); },
       ['Nos dois, depois vem a mesma sequência: vender o apartamento e receber o dinheiro.']);
     B.beat('Plano C: morar 1 ano e alugar', (t) => { A.draw(t, '.bl', 0, { d: 0.7 }); A.pop(t, '.g1', 0.3); fill(t, '.lC', 0.2, '91,75,200'); A.rise(t, '.pC', 0.3, { x: -30, y: 0 }); },
-      ['Embaixo, os dois planos de aluguel, com a mesma lógica.', 'Plano C: morar lá 12 meses e depois colocar pra alugar.']);
+      ['Embaixo, os dois planos de aluguel, com a mesma lógica.', 'Plano C: morar lá pouco mais de um ano e depois colocar pra alugar.']);
     B.beat('Plano D: alugar logo', (t) => { fill(t, '.lD', 0, '91,75,200'); A.rise(t, '.pD', 0.1, { x: -30, y: 0 }); A.fade(t, '.dsp', 0.5); },
       ['Plano D: colocar pra alugar assim que tiver a posse.']);
     B.beat('no aluguel: alugar e receber todo mês', (t) => { A.rise(t, B.qa('.ca > *'), 0, { x: -30, y: 0, st: 0.12 }); },

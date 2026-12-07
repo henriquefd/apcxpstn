@@ -331,6 +331,7 @@
     k = gsap.utils.clamp(0, D.beats.length - 1, k);
     const busy = tween && tween.isActive();
     D.target = k;
+    navMark(D.beats[k].scene);
     const to = D.beats[k].time, from = D.master.time(), dist = Math.abs(to - from);
     tween && tween.kill();
     if (o.instant || dist < 1e-4) { D.master.time(to); settle(k); return; }
@@ -387,6 +388,54 @@
     });
   }
   function toggleMenu(v) { document.getElementById('menu').classList.toggle('open', v); }
+
+  /* ---------------- régua lateral: uma marca por folha, agrupadas por etapa ----------------
+     fica na margem direita da prancha, encostada na moldura; clicar numa marca pula pra folha
+     (pula até o fim da folha anterior e toca a entrada da folha escolhida) */
+  function jumpScene(i) {
+    const k = D.beats.findIndex((b) => b.scene === i);
+    if (k < 0 || k === D.target) return;
+    if (k === 0) { go(0, { instant: true }); return; }
+    go(k - 1, { instant: true });
+    go(k);
+  }
+  D.jumpScene = jumpScene;
+  function buildNav() {
+    const nav = document.getElementById('snav'); if (!nav) return;
+    let html = '', last = null;
+    D.scenes.forEach((sc, i) => {
+      if (sc.etapa !== last) {
+        const lb = /^\d+$/.test(sc.etapa) ? sc.etapa : '';
+        html += `${last !== null ? '</div>' : ''}<div class="sn-grp${lb ? '' : ' solo'}">${lb ? `<span class="sn-g">${lb}</span>` : ''}`;
+        last = sc.etapa;
+      }
+      html += `<a class="sn-t" data-s="${i}" aria-label="Folha ${i + 1}: ${sc.title}"><i></i></a>`;
+    });
+    nav.innerHTML = html + '</div><div class="sn-tip"></div>';
+    const tip = nav.querySelector('.sn-tip');
+    nav.addEventListener('mouseover', (e) => {
+      const a = e.target.closest('.sn-t'); if (!a) return;
+      const i = +a.dataset.s, sc = D.scenes[i];
+      tip.innerHTML = `<span>${sc.etapa === 'Início' || sc.etapa === 'Fim' ? sc.etapa : 'Etapa ' + sc.etapa} · ${String(i + 1).padStart(2, '0')}</span>${sc.title}`;
+      tip.style.top = a.offsetTop + a.offsetHeight / 2 + 'px';
+      tip.classList.add('on');
+    });
+    nav.addEventListener('mouseleave', () => tip.classList.remove('on'));
+    nav.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const a = e.target.closest('.sn-t'); if (a) jumpScene(+a.dataset.s);
+    });
+    nav.addEventListener('contextmenu', (e) => e.stopPropagation());
+  }
+  let navCur = -1;
+  function navMark(si) {
+    if (si === navCur) return;
+    const nav = document.getElementById('snav'); if (!nav) return;
+    navCur = si;
+    nav.querySelectorAll('.on, .cur').forEach((x) => x.classList.remove('on', 'cur'));
+    const a = nav.querySelector(`.sn-t[data-s="${si}"]`); if (!a) return;
+    a.classList.add('on'); a.parentElement.classList.add('cur');
+  }
 
   /* ---------------- entrada ---------------- */
   function fit() {
@@ -476,6 +525,8 @@
     fit();
     build();
     buildMenu();
+    buildNav();
+    navMark(0);
     input();
     const h = parseInt(location.hash.slice(1));
     if (!isNaN(h) && h > 0) go(h, { instant: true });

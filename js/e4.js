@@ -1,7 +1,8 @@
 /* ============================================================
    ETAPA 3 · a dupla do aluguel (planos C e D)
-   mesma lógica da dupla da venda: o C mora 1 ano antes de alugar, o D aluga logo.
-   Nos dois a casa sai do dinheiro que a gente já tem; o D é o destaque.
+   mesma lógica da dupla da venda: o C mora no apartamento antes de alugar, o D aluga logo.
+   Nos dois a casa vem do financiamento da Júlia mais o que a gente juntar; o D é o destaque
+   (e no calendário dele uma barrinha empurra a compra da casa pra frente, até jul/28).
    (nomes com prefixo AL_ pra não colidir com os das outras etapas)
    ============================================================ */
 
@@ -17,7 +18,8 @@ scene({
       <path class="stroke vl br" stroke-width="3" d="M1090,610 L1690,610 M1090,596 L1090,624 M1690,596 L1690,624"/>
     </svg>
     ${GRP('vd', 510, 610, 60, 'g0')}${GRP('al', 1390, 610, 60, 'g1')}
-    <p class="abs t-m fr" style="${S(120, 760, 1560)}">O apartamento fica com a gente, e a casa sai do dinheiro que a gente já tem.</p>
+    <p class="abs t-m fr" style="${S(120, 744, 1600)}">O apartamento fica com a gente.</p>
+    <p class="abs t-m dim2 fr" style="${S(120, 800, 1600)}">E a casa vem do financiamento da Júlia, mais o dinheiro que a gente juntar.</p>
   `,
   build(B) {
     gsap.set('.bv,.br', { autoAlpha: 0 });
@@ -32,9 +34,9 @@ scene({
       A.dim(t, '.blA, .blB, .bv, .g0', 0, { to: 0.18 });
       t.to('.blC, .blD', { color: 'rgba(91,75,200,1)', webkitTextStroke: '2px rgba(91,75,200,1)', duration: 0.7, ease: 'power2.out', stagger: 0.25 }, 0.2);
       A.fade(t, '.dsp', 0.9);
-      A.lines(t, '.fr', 0.6);
+      A.lines(t, B.qa('.fr'), 0.6, { st: 0.25 });
     }, ['Nos planos C e D, a gente fica com o apartamento e coloca ele pra alugar.',
-        'E a casa a gente compra com o dinheiro que já tem, do jeito que a gente já planejava antes de pensar nesse apartamento.',
+        'E a casa a gente compra do jeito que já planejava antes de pensar nesse apartamento: com o financiamento da Júlia, mais o dinheiro que a gente juntar.',
         'A lógica é a mesma da venda: o C mora lá um tempo antes, o D age logo.']);
     shine(B);
   },
@@ -100,6 +102,7 @@ const AL_SCENE = (P) => scene({
       if (b.fx) b.fx(t);
     }, b.no));
     B.beat(P.end.lb, (t) => { A.rise(t, B.qa('.sd'), 0, { x: 20, y: 0, st: 0.2 }); info(t, '.i-fim', 0.25); if (P.end.fx) P.end.fx(t); }, P.end.no);
+    if (P.post) P.post(B, info);
     shine(B);
   },
 });
@@ -114,34 +117,33 @@ AL_SCENE({
     { k: 'contrato', c: 'k', r: 1, l: 0, m: 0, n: 1, lb: 'Contrato' },
     { k: 'cart1', c: 'ct', r: 1, l: 0, m: 1, n: 1, lb: 'Cartório' },
     { k: 'mor1', c: 'o', r: 1, l: 0, m: 2, n: 10, lb: 'Morando no apartamento' },
-    { k: 'mor2', c: 'o', r: 2, l: 0, m: 0, n: 2, lb: 'Morando' },
-    { k: 'casa1', c: 'gh', r: 1, l: 1, m: 10, n: 2, lb: 'Financiamento' },
-    { k: 'casa2', c: 'gh', r: 2, l: 1, m: 0, n: 1, lb: '' },
-    { k: 'cart3', c: 'ct', r: 2, l: 1, m: 1, n: 1, lb: 'Cartório' },
-    { k: 'an', c: 'an', r: 2, l: 0, m: 2, n: 1, lb: 'Anúncio' },
-    { k: 'alug', c: 'al2', r: 2, l: 0, m: 3, n: 9, lb: 'Alugado', cont: true },
+    { k: 'mor2', c: 'o', r: 2, l: 0, m: 0, n: 4, lb: 'Morando no apartamento' },
+    { k: 'casa', c: 'gh', r: 2, l: 1, m: 0, n: 3, lb: 'Financiamento da casa' },
+    { k: 'cart3', c: 'ct', r: 2, l: 1, m: 3, n: 1, lb: 'Cartório' },
+    { k: 'an', c: 'an', r: 2, l: 0, m: 4, n: 1, lb: 'Anúncio' },
+    { k: 'alug', c: 'al2', r: 2, l: 0, m: 5, n: 7, lb: 'Alugado', cont: true },
   ],
-  pins: [['pk', 2, 1, 'ap'], ['pt1', 2, 1, 'truck', 48], ['pg', 2, 2, 'casa'], ['pt2', 2, 2, 'truck', 48]],
+  pins: [['pk', 2, 1, 'ap'], ['pt1', 2, 1, 'truck', 48], ['pg', 4, 2, 'casa'], ['pt2', 4, 2, 'truck', 48]],
   beats: [
     { lb: 'o começo é igual (dez/26–fev/27)', paint: ['compra', 'contrato', 'cart1'], pins: ['pk'], dt: 'dez a fev', sw: 'ct', t: 'O começo é igual',
       d: 'Compra, contrato e cartório, como na venda. No fim de fevereiro, a chave preta: a posse do apartamento.',
       no: ['O começo é igual aos outros planos: compra em dezembro, contrato em janeiro e cartório em fevereiro.', 'No fim de fevereiro, a chave preta: a posse.'] },
-    { lb: '12 meses morando no apartamento', paint: ['mor1', 'mor2'], pins: ['pt1'], dt: '12 meses', sw: 'o', t: 'Morando no apartamento',
-      d: 'De mar/27 a fev/28. Primeira mudança: do aluguel pro apartamento. No lugar do aluguel, a parcela.',
-      no: ['Aí a gente se muda pro apartamento. Primeira mudança, o caminhãozinho.', 'Doze meses morando lá, de março de 2027 a fevereiro de 2028, pagando a parcela no lugar do aluguel e com tempo pra se planejar.'] },
-    { lb: 'Financiamento da casa (nov/27–jan/28)', paint: ['casa1', 'casa2'], dt: 'nov a jan', sw: 'gh', t: 'Comprar a casa com o que já temos',
-      d: 'Ainda morando no apartamento, a casa entra no financiamento da Caixa: uns 3 meses.',
-      no: ['Nos últimos meses morando lá, a gente compra a casa, com o dinheiro que já tem, financiando pela Caixa.', 'De novo, uns três meses de espera: novembro, dezembro e janeiro.'] },
-    { lb: 'Cartório da casa (fev/28)', paint: ['cart3'], pins: ['pg', 'pt2'], dt: 'fev/28', sw: 'ct', t: 'Cartório: registro da casa',
-      d: 'A chave da casa vem no fim do mês, 1º de março de 2028. Segunda mudança: do apartamento pra casa.',
-      no: ['Fevereiro é o cartório da casa. A chave dourada vem no fim do mês: 1º de março de 2028.', 'E aí vem a segunda mudança: do apartamento pra casa.'] },
-    { lb: 'Anúncio e aluguel (mar/28 em diante)', paint: ['an', 'alug'], dt: 'mar/28', sw: 'al2', t: 'Arrumar e alugar',
-      d: 'Com o apartamento vazio, pintura e anúncio em março. Alugado a partir de abril, rendendo todo mês.',
-      no: ['Com a gente na casa, o apartamento fica vazio: em março, pintura e anúncio.', 'A partir de abril de 2028 ele está alugado, rendendo todo mês.'] },
+    { lb: '14 meses morando no apartamento', paint: ['mor1', 'mor2'], pins: ['pt1'], dt: '14 meses', sw: 'o', t: 'Morando no apartamento',
+      d: 'De mar/27 a abr/28. Primeira mudança: do aluguel pro apartamento. No lugar do aluguel, a parcela.',
+      no: ['Aí a gente se muda pro apartamento. Primeira mudança, o caminhãozinho.', 'Catorze meses morando lá, de março de 2027 a abril de 2028, pagando a parcela no lugar do aluguel e com tempo pra se planejar.'] },
+    { lb: 'Financiamento da casa (jan–mar/28)', paint: ['casa'], dt: 'jan a mar/28', sw: 'gh', t: 'Comprar a casa',
+      d: 'Ainda morando no apartamento: financiamento da Júlia, mais o dinheiro que a gente juntar. Uns 3 meses.',
+      no: ['Já em 2028, ainda morando lá, a gente compra a casa: com o financiamento da Júlia, mais o dinheiro que a gente juntar.', 'De novo, uns três meses de espera: janeiro, fevereiro e março.'] },
+    { lb: 'Cartório da casa (abr/28)', paint: ['cart3'], pins: ['pg', 'pt2'], dt: 'abr/28', sw: 'ct', t: 'Cartório: registro da casa',
+      d: 'A chave da casa vem no fim do mês, já em maio. Segunda mudança: do apartamento pra casa.',
+      no: ['Abril é o cartório da casa. A chave dourada vem no fim do mês, já em maio de 2028.', 'E aí vem a segunda mudança: do apartamento pra casa.'] },
+    { lb: 'Anúncio e aluguel (mai/28 em diante)', paint: ['an', 'alug'], dt: 'mai/28', sw: 'al2', t: 'Arrumar e alugar',
+      d: 'Com o apartamento vazio, pintura e anúncio em maio. Alugado a partir de junho, rendendo todo mês.',
+      no: ['Com a gente na casa, o apartamento fica vazio: em maio, pintura e anúncio.', 'A partir de junho de 2028 ele está alugado, rendendo todo mês.'] },
   ],
-  end: { lb: 'a conclusão do plano C', dt: 'Plano C', t: 'Casa em 1º de mar/28, com duas mudanças', d: 'E o apartamento continua nosso, alugado a partir de abr/28.',
-    no: ['Resumindo o plano C: chave da casa em 1º de março de 2028, duas mudanças no caminho, e o apartamento alugado a partir de abril de 2028.'] },
-  side: [['1º de mar/28', 'chave da casa', G.key('casa', 30)], ['a partir de abr/28', 'apartamento alugado'], ['mar/27 e mar/28', '2 mudanças', AL_TRUCKS(2)]],
+  end: { lb: 'a conclusão do plano C', dt: 'Plano C', t: 'Casa em mai/28, com duas mudanças', d: 'E o apartamento continua nosso, alugado a partir de jun/28.',
+    no: ['Resumindo o plano C: chave da casa em maio de 2028, duas mudanças no caminho, e o apartamento alugado a partir de junho de 2028.'] },
+  side: [['mai/28', 'chave da casa', G.key('casa', 30)], ['a partir de jun/28', 'apartamento alugado'], ['mar/27 e mai/28', '2 mudanças', AL_TRUCKS(2)]],
 });
 
 /* ---------------- plano D: a apresentação especial ---------------- */
@@ -150,7 +152,7 @@ scene({
   html: `
     <div class="abs t-m dim2 kk" style="${S(124, 300)}">Plano D</div>
     <h1 class="abs t-hero ttl" style="${S(116, 350, 1000)};font-size:124px;white-space:nowrap">Alugar logo</h1>
-    <p class="abs t-m dim2 sb" style="${S(124, 500, 840)}">e seguir com o plano que a gente já tinha: comprar a casa com o dinheiro de hoje</p>
+    <p class="abs t-m dim2 sb" style="${S(124, 496, 940)};font-size:38px;line-height:1.24">e seguir com o plano que a gente já tinha:<br><span style="color:var(--fg)">comprar a casa com o financiamento da Júlia,<br>mais o dinheiro que a gente juntar</span></p>
     <div class="abs flow" style="${S(124, 700, 900)};display:flex;align-items:center;gap:22px">
       <span class="fl rbadge" style="position:relative;width:66px;height:66px">${G.key('ap', 40)}</span>
       ${G.ic('chevron-right', 'fl', 'width:34px;height:34px;color:var(--fg3)')}
@@ -177,20 +179,80 @@ scene({
       A.pop(t, B.qa('.fl'), 1.4, { st: 0.12, from: 0.4 });
     }, ['E por último, o plano D. Esse é o meu favorito.',
         'A ideia: pegou a posse, já coloca pra alugar. Com o aluguel dele a gente paga o nosso por um tempo curto, e usa esse tempo pra se organizar.',
-        'E segue o plano que a gente já tinha antes do apartamento: comprar a casa com o dinheiro que tem hoje.']);
+        'E segue o plano que a gente já tinha antes do apartamento: comprar a casa com o financiamento da Júlia, mais o dinheiro que a gente juntar.']);
     B.ambient(() => gsap.timeline().to(B.qa('.ring'), { rotation: 360, svgOrigin: '1400 540', duration: 70, repeat: -1, ease: 'none' }));
     shine(B);
   },
 });
 
-/* ---------------- plano D, mês a mês ---------------- */
+/* ---------------- plano D, mês a mês ----------------
+   no último passo aparece uma barrinha: ela empurra o financiamento, o cartório, a chave da casa
+   e a mudança pra frente, até a chave em jul/28. O "alugado que paga o nosso" estica junto e o
+   "alugado" depois da mudança encolhe. Meses contados de jan/27 (0) até dez/28 (23). */
+const AL_MY = (i) => `${MES[i % 12]}/${27 + Math.floor(i / 12)}`;
+const AL_DMAX = 11; // 11 meses depois do plano original: chave da casa em jul/28
+function AL_DSET(B, s, anim = true) {
+  const to = (el, v) => (anim ? gsap.to(el, { ...v, duration: 0.32, ease: 'power2.out', overwrite: 'auto' }) : gsap.set(el, v));
+  const show = (el, n, v, html) => {
+    if (!el) return;
+    if (n <= 0) { gsap.killTweensOf(el); el.style.display = 'none'; return; }
+    const was = el.style.display === 'none';
+    el.style.display = '';
+    if (html != null) el.innerHTML = html;
+    if (was && anim) { gsap.set(el, { left: v.left, top: v.top, width: Math.min(v.width, 24) }); to(el, { width: v.width }); }
+    else to(el, v);
+  };
+  // um período que pode atravessar a virada do ano: parte em 2027 (base) e parte em 2028 (extra)
+  const span = (base, extra, start, n, put) => {
+    const a = Math.max(0, Math.min(start + n, 12) - start), b0 = Math.max(start, 12), b = Math.max(0, start + n - b0);
+    put(B.q(base), 1, Math.min(start, 11), a);
+    put(B.q(extra), 2, b0 - 12, b);
+  };
+  const bar = (l, lab) => (el, r, m, n) => show(el, n, { left: AL_X(m) + 3, top: AL_LY(r, l), width: n * AL_CW - 6 }, lab(n) ? `<span>${lab(n)}</span>` : '');
+  const frame = (el, r, m, n) => show(el, n, { left: AL_X(m) - 4, top: AL_LY(r, 0) - 8, width: n * AL_CW + 2 });
+  const key = 7 + s, kr = key < 12 ? 1 : 2, km = key % 12;
+  span('.b-alug1', '.x-alug1', 3, 4 + s, bar(0, (n) => (n >= 4 ? 'Alugado: paga o nosso aluguel' : n >= 2 ? 'Alugado' : '')));
+  span('.df1', '.x-df1', 3, 4 + s, frame);
+  span('.b-casa', '.x-casa', 3 + s, 3, bar(1, (n) => (n >= 3 ? 'Financiamento da casa' : n === 2 ? 'Financiamento' : '')));
+  span('.b-cart3', '.x-cart3', 6 + s, 1, bar(1, () => 'Cartório'));
+  span('.b-alug2', '.b-alug3', key, 24 - key, bar(0, (n) => (n >= 2 ? 'Alugado' : '')));
+  to(B.q('.pg'), { left: AL_X(km) - 21, top: AL_RY[kr] + 54 });
+  to(B.q('.pt'), { left: AL_X(km) - 21 + 48, top: AL_RY[kr] + 54 });
+  B.q('.sd0 .mk').textContent = AL_MY(key);
+  B.q('.sd2 .t-xs').textContent = AL_MY(key);
+  B.q('.sl-n').textContent = `${4 + s} meses`;
+}
 AL_SCENE({
   id: 'e4-calD', hud: 'Plano D, mês a mês', h1: 'Plano D: alugar logo',
   plan: 'Plano D', name: 'Alugar logo', intro: 'O mesmo calendário: em cima, o apartamento; embaixo, a nossa casa.',
   notes: ['Agora o plano D no calendário.'],
   extra: `<div class="abs tsp" style="${S(790, 80, 90, 90)}">${G.sparkles(24, [[10, 18, 1], [86, 6, 0.75], [76, 88, 0.6]])}</div>
-    <div class="abs dframe df1" style="${S(AL_X(3) - 4, AL_LY(1, 0) - 8, 4 * AL_CW + 2, 56)}"></div>`,
+    <div class="abs dframe df1" style="${S(AL_X(3) - 4, AL_LY(1, 0) - 8, 4 * AL_CW + 2, 56)}"></div>
+    <div class="abs dframe x-df1" style="${S(AL_X(0) - 4, AL_LY(2, 0) - 8, AL_CW + 2, 56)};display:none"></div>
+    ${[['alug1', 'al', 0], ['casa', 'gh', 1], ['cart3', 'ct', 1]].map(([k, c, l]) => `<div class="ph ${c} dyn x-${k}" style="${S(AL_X(0) + 3, AL_LY(2, l), AL_CW - 6, 40)};display:none"></div>`).join('')}
+    ${AL_INF('i-sl', 'Flexível', 'A casa vem quando o dinheiro estiver pronto', 'Até jul/28, o aluguel do apartamento segue pagando o nosso. Depois da mudança, ele continua alugado.')}
+    <div class="abs interactive slw" style="${S(1530, 568, 330)}">
+      <div class="t-xs">E se a casa vier depois?</div>
+      <input class="al-rng" type="range" min="0" max="${AL_DMAX}" step="1" value="0" aria-label="Mês da chave da casa">
+      <div class="sl-ends t-xs"><span>ago/27</span><span>jul/28</span></div>
+      <div class="sl-out"><div class="t-xs">o aluguel dele paga o nosso por</div><div class="t-m" style="font-size:28px"><b class="sl-n">4 meses</b></div></div>
+    </div>`,
   enter: (t) => { A.fade(t, '.tsp', 0.9); },
+  // a barrinha: arrastar empurra a compra da casa pra frente (só nesta folha)
+  post: (B, info) => {
+    const rng = B.q('.al-rng');
+    gsap.set('.slw', { autoAlpha: 0 });
+    rng.addEventListener('input', () => AL_DSET(B, +rng.value));
+    rng.addEventListener('change', () => rng.blur());
+    const reset = () => { if (+rng.value !== 0) { rng.value = 0; AL_DSET(B, 0); } };
+    B.beat('e se a casa vier depois? (barrinha)', (t) => {
+      t.call(reset, null, 0.02); // um tiquinho depois do rótulo: dispara tanto avançando quanto voltando
+      A.rise(t, '.slw', 0.1, { x: 20, y: 0 });
+      info(t, '.i-sl', 0.35);
+    }, ['E o D ainda tem uma vantagem: ele é flexível. A casa não precisa vir em agosto de 2027.',
+        'Se o dinheiro demorar mais, é só arrastar a barrinha: a gente continua onde mora hoje, com o aluguel pago pelo apartamento, e a casa vem depois. Dá pra ir até julho de 2028.',
+        'E depois da mudança, o apartamento continua alugado do mesmo jeito.']);
+  },
   bars: [
     { k: 'compra', c: 'y', r: 0, l: 0, m: 11, n: 1, lb: 'Compra' },
     { k: 'contrato', c: 'k', r: 1, l: 0, m: 0, n: 1, lb: 'Contrato' },
@@ -214,27 +276,27 @@ AL_SCENE({
       d: 'A gente segue onde mora hoje, e o aluguel do apartamento cobre o nosso. Tempo pra se organizar sem pressa.',
       fx: (t) => A.pop(t, '.df1', 0.9, { from: 1.08, d: 0.7, ease: 'power3.out' }),
       no: ['Em abril ele já está alugado. E aqui está o pulo do gato: o aluguel dele paga o nosso.', 'A gente continua onde mora hoje, sem pagar do bolso, e usa esse tempo pra se organizar com calma.'] },
-    { lb: 'Financiamento da casa (abr–jun/27)', paint: ['casa'], dt: 'abr a jun/27', sw: 'gh', t: 'Comprar a casa com o que já temos',
-      d: 'O plano que a gente já tinha antes do apartamento, do mesmo jeito: financiamento pela Caixa, uns 3 meses.',
-      no: ['Ao mesmo tempo, a gente segue o plano que já tinha antes do apartamento: comprar a casa com o dinheiro que tem hoje.', 'Financiamento pela Caixa, os mesmos três meses de espera: abril, maio e junho.'] },
+    { lb: 'Financiamento da casa (abr–jun/27)', paint: ['casa'], dt: 'abr a jun/27', sw: 'gh', t: 'Comprar a casa',
+      d: 'O plano que a gente já tinha: financiamento da Júlia, mais o dinheiro que a gente juntar. Uns 3 meses.',
+      no: ['Ao mesmo tempo, a gente segue o plano que já tinha antes do apartamento: comprar a casa com o financiamento da Júlia, mais o dinheiro que a gente juntar.', 'Os mesmos três meses de espera do financiamento: abril, maio e junho.'] },
     { lb: 'Cartório da casa (jul/27)', paint: ['cart3'], pins: ['pg', 'pt'], dt: 'jul/27', sw: 'ct', t: 'Cartório: registro da casa',
-      d: 'Chave da casa em 1º de agosto de 2027. Uma mudança só: do aluguel direto pra casa.',
-      no: ['Julho é o cartório da casa. A chave dourada vem no fim do mês: 1º de agosto de 2027.', 'E uma mudança só: de onde a gente mora hoje direto pra casa.'] },
+      d: 'A chave da casa vem no fim do mês, já em agosto. Uma mudança só: do aluguel direto pra casa.',
+      no: ['Julho é o cartório da casa. A chave dourada vem no fim do mês, já em agosto de 2027.', 'E uma mudança só: de onde a gente mora hoje direto pra casa.'] },
     { lb: 'Alugado (ago/27 em diante)', paint: ['alug2', 'alug3'], dt: 'ago/27', sw: 'al2', t: 'O apartamento segue alugado',
       d: 'A gente sai do aluguel, e o apartamento continua rendendo todo mês.',
       no: ['Daí pra frente a gente sai do aluguel, e o apartamento continua alugado, rendendo todo mês.'] },
   ],
-  end: { lb: 'a conclusão do plano D', dt: 'Plano D', t: 'Casa em 1º de ago/27, com uma mudança só', d: 'E o apartamento continua nosso, alugado desde abr/27.',
+  end: { lb: 'a conclusão do plano D', dt: 'Plano D', t: 'Casa em ago/27, com uma mudança só', d: 'E o apartamento continua nosso, alugado desde abr/27.',
     fx: (t) => A.mark(t, '.sd0 .mk', 0.7),
-    no: ['Resumindo o plano D: a chave da casa vem em 1º de agosto de 2027, com uma mudança só.', 'E o apartamento continua nosso, alugado desde abril de 2027.'] },
-  side: [['<span class="mk">1º de ago/27</span>', 'chave da casa', G.key('casa', 30)], ['a partir de abr/27', 'apartamento alugado'], ['ago/27', '1 mudança', AL_TRUCKS(1)]],
+    no: ['Resumindo o plano D: a chave da casa vem em agosto de 2027, com uma mudança só.', 'E o apartamento continua nosso, alugado desde abril de 2027.'] },
+  side: [['<span class="mk">ago/27</span>', 'chave da casa', G.key('casa', 30)], ['a partir de abr/27', 'apartamento alugado'], ['ago/27', '1 mudança', AL_TRUCKS(1)]],
 });
 
 /* ---------------- onde a gente mora: C × D, e o peso de cada mudança ---------------- */
 const AL_G0 = 300, AL_GPM = 56;
 const alx = (m) => AL_G0 + m * AL_GPM;
 const AL_STRIP = (segs, y, h, cls) => segs.map(([c, m, n, lb]) => `<div class="ph ${c} ${cls}" style="${S(alx(m) + 2, y, n * AL_GPM - 4, h)};${lb ? 'font-size:18px' : 'padding:0'}">${lb ? `<span>${lb}</span>` : ''}</div>`).join('');
-const AL_LC = { mora: [['rq', 0, 3, 'aluguel'], ['o', 3, 12, 'no apartamento'], ['cs', 15, 10, 'na nossa casa']], ap: [['k', 0, 3], ['o', 3, 12], ['an', 15, 1], ['al2', 16, 9]] };
+const AL_LC = { mora: [['rq', 0, 3, 'aluguel'], ['o', 3, 14, 'no apartamento'], ['cs', 17, 8, 'na nossa casa']], ap: [['k', 0, 3], ['o', 3, 14], ['an', 17, 1], ['al2', 18, 7]] };
 const AL_LD = { mora: [['rq', 0, 4, 'aluguel'], ['rqp', 4, 4, 'pago pelo apartamento'], ['cs', 8, 17, 'na nossa casa']], ap: [['k', 0, 3], ['an', 3, 1], ['al', 4, 4], ['al2', 8, 17]] };
 const AL_COST = [['receipt', 'Custo de cada mudança', 'frete, embalagem, montagem e ajustes'], ['sofa', 'Móveis antigos', 'cada mudança é um risco a mais pra eles'], ['zap-off', 'Desgaste físico e mental', 'encaixotar, carregar e arrumar tudo de novo']];
 scene({
@@ -245,17 +307,17 @@ scene({
     <div class="abs ld" style="${S(120, 568, 170)}"><div class="t-m violet" style="font-size:34px;position:relative;display:inline-block"><b>Plano D</b>${G.sparkles(16, [[104, -8, 1], [-6, 96, 0.6]])}</div><div class="t-xs mvd">1 mudança</div></div>
     ${AL_STRIP(AL_LC.mora, 330, 52, 'sc')}${AL_STRIP(AL_LC.ap, 390, 16, 'sc')}
     ${AL_STRIP(AL_LD.mora, 580, 52, 'sd')}${AL_STRIP(AL_LD.ap, 640, 16, 'sd')}
-    ${[[3, 282, 'c'], [15, 282, 'c'], [8, 532, 'd']].map(([m, y, k]) => `<div class="rbadge trk tk${k}" style="${S(alx(m) - 21, y - 6, 42, 42)}">${G.ic('truck')}</div>`).join('')}
+    ${[[3, 282, 'c'], [17, 282, 'c'], [8, 532, 'd']].map(([m, y, k]) => `<div class="rbadge trk tk${k}" style="${S(alx(m) - 21, y - 6, 42, 42)}">${G.ic('truck')}</div>`).join('')}
     <svg class="ov">
       <path class="stroke thin ax" d="M${AL_G0},716 L${alx(25)},716"/>
       ${[0, 1, 13].map((m) => `<path class="stroke thin axt" d="M${alx(m)},706 L${alx(m)},726"/>`).join('')}
-      <path class="stroke dm" stroke-width="2" stroke-dasharray="5 6" d="M${alx(15)},412 L${alx(15)},486 M${alx(8)},486 L${alx(8)},528"/>
-      <path class="stroke dm" stroke-width="2" d="M${alx(8)},486 L${alx(15)},486 M${alx(8) - 8},494 L${alx(8) + 8},478 M${alx(15) - 8},494 L${alx(15) + 8},478"/>
+      <path class="stroke dm" stroke-width="2" stroke-dasharray="5 6" d="M${alx(17)},412 L${alx(17)},486 M${alx(8)},486 L${alx(8)},528"/>
+      <path class="stroke dm" stroke-width="2" d="M${alx(8)},486 L${alx(17)},486 M${alx(8) - 8},494 L${alx(8) + 8},478 M${alx(17) - 8},494 L${alx(17) + 8},478"/>
     </svg>
     <div class="abs t-xs ay" style="${S(alx(0) - 20, 734)}">dez/26</div>
     <div class="abs t-s ay" style="${S(alx(1) + 10, 734)}"><b style="color:var(--fg)">2027</b></div>
     <div class="abs t-s ay" style="${S(alx(13) + 10, 734)}"><b style="color:var(--fg)">2028</b></div>
-    <div class="abs tag mkr d7" style="${S((alx(8) + alx(15)) / 2 - 80, 442)}">7 meses antes</div>
+    <div class="abs tag mkr d7" style="${S((alx(8) + alx(17)) / 2 - 80, 442)}">9 meses antes</div>
     ${AL_COST.map(([ic, h, d], i) => `<div class="abs cost cs${i}" style="${S(120 + i * 570, 816, 540)};display:flex;gap:18px;align-items:flex-start">${G.ic(ic, '', 'width:46px;height:46px;flex:0 0 46px;stroke-width:1.6')}<div><div class="t-m" style="font-size:30px"><b>${h}</b></div><div class="t-s" style="margin-top:4px">${d}</div></div></div>`).join('')}
   `,
   build(B) {
@@ -275,8 +337,8 @@ scene({
     }, ['Embaixo, o plano D: a gente fica onde mora hoje, com o aluguel pago pelo apartamento, e vai direto pra casa.']);
     B.beat('as mudanças', (t) => { A.pop(t, '.trk', 0, { st: 0.2, ease: 'back.out(2.2)' }); A.fade(t, '.mvc, .mvd', 0.6); },
       ['Cada caminhãozinho é uma mudança. No C são duas: pro apartamento e depois pra casa. No D é uma só.']);
-    B.beat('7 meses antes', (t) => { A.draw(t, '.dm', 0, { d: 0.8 }); A.pop(t, '.d7', 0.6); },
-      ['E no D a gente chega na casa 7 meses antes.']);
+    B.beat('9 meses antes', (t) => { A.draw(t, '.dm', 0, { d: 0.8 }); A.pop(t, '.d7', 0.6); },
+      ['E no D a gente chega na casa 9 meses antes.']);
     B.beat('toda mudança pesa', (t) => { A.rise(t, B.qa('.cost'), 0, { st: 0.15 }); },
       ['E toda mudança pesa. Tem o custo: frete, embalagem, montagem e os ajustes de sempre.', 'Nossos móveis já são antigos e talvez não aguentem muitas mudanças.', 'E tem o desgaste físico e mental de encaixotar, carregar e arrumar tudo de novo.']);
     shine(B);
@@ -289,9 +351,9 @@ scene({
   html: `
     <h1 class="abs t-l ttl" style="${S(120, 96, 1500)}">O que pesa em cada um</h1>
     <div class="abs cA" style="${S(120, 280, 780)}"><div class="t-h" style="font-size:46px;margin-bottom:30px"><span class="violet">Plano C</span> <span class="t-s">morar 1 ano e alugar</span></div>
-      <div class="list" style="gap:24px">${pc('circle-check', '12 meses sem aluguel (paga a parcela)', '--green')}${pc('circle-check', 'Tempo pra conhecer o apartamento e se planejar', '--green')}${pc('circle-x', 'Duas mudanças, com móveis antigos', '--red')}${pc('circle-x', 'Chave da casa só em mar/28', '--red')}</div></div>
+      <div class="list" style="gap:24px">${pc('circle-check', '14 meses sem aluguel (paga a parcela)', '--green')}${pc('circle-check', 'Tempo pra conhecer o apartamento e se planejar', '--green')}${pc('circle-x', 'Duas mudanças, com móveis antigos', '--red')}${pc('circle-x', 'Chave da casa só em mai/28', '--red')}</div></div>
     <div class="abs cB" style="${S(1000, 280, 820)}"><div class="t-h" style="font-size:46px;margin-bottom:30px;position:relative;display:inline-block"><span class="violet">Plano D</span> <span class="t-s">alugar logo</span>${G.sparkles(18, [[-3, 6, 1], [101, -6, 0.75], [96, 104, 0.55]])}</div>
-      <div class="list" style="gap:24px">${pc('circle-check', 'Uma mudança só, direto pra casa', '--green')}${pc('circle-check', 'O aluguel dele paga o nosso enquanto a gente se organiza', '--green')}${pc('circle-check', 'Chave da casa em ago/27', '--green')}${pc('circle-x', 'Arrumar e alugar logo depois da posse', '--red')}</div></div>
+      <div class="list" style="gap:24px">${pc('circle-check', 'Uma mudança só, direto pra casa', '--green')}${pc('circle-check', 'O aluguel dele paga o nosso enquanto a gente se organiza', '--green')}${pc('circle-check', 'Chave da casa em ago/27', '--green')}${pc('circle-check', 'Flexível: a casa começa quando o dinheiro vier, cedo ou mais tarde', '--green')}</div></div>
     <svg class="ov"><path class="stroke thin dv" d="M940,280 L940,740"/></svg>
     <p class="abs t-m fr" style="${S(120, 840, 1500)}">Nos dois o apartamento fica com a gente. Muda o caminho até a casa.</p>
   `,
@@ -299,37 +361,20 @@ scene({
     gsap.set('.dv', { autoAlpha: 0 });
     B.enter((t) => { A.title(t, '.ttl', 0); gsap.set('.cA,.cB', { autoAlpha: 0 }); }, ['E o que pesa de cada lado no aluguel:']);
     B.beat('o que pesa no plano C', (t) => { A.rise(t, '.cA', 0); },
-      ['No C: 12 meses sem aluguel, pagando a parcela no lugar, e tempo pra conhecer o apartamento e se planejar. Em troca, duas mudanças com os nossos móveis antigos, e a casa só em março de 2028.']);
+      ['No C: 14 meses sem aluguel, pagando a parcela no lugar, e tempo pra conhecer o apartamento e se planejar. Em troca, duas mudanças com os nossos móveis antigos, e a casa só em maio de 2028.']);
     B.beat('o que pesa no plano D', (t) => { A.draw(t, '.dv', 0, { d: 0.6 }); A.rise(t, '.cB', 0.1); A.lines(t, '.fr', 0.8); },
-      ['No D: uma mudança só, direto pra casa, e o aluguel do apartamento pagando o nosso enquanto a gente se organiza. A casa chega em agosto de 2027.', 'Em troca, tem que arrumar e alugar o apartamento logo depois da posse.']);
+      ['No D: uma mudança só, direto pra casa, e o aluguel do apartamento pagando o nosso enquanto a gente se organiza. A casa chega em agosto de 2027.',
+       'E ele é flexível: a gente sai do nosso aluguel e começa a casa quando o dinheiro estiver pronto, mais cedo ou mais tarde.',
+       'Sem o risco de se mudar pro apartamento e, logo em seguida, o dinheiro sair e ter que fazer outra mudança pra casa.']);
     shine(B);
-  },
-});
-
-/* ---------------- pontos de atenção do aluguel ---------------- */
-scene({
-  id: 'e4-atencao', etapa: '3', title: 'Atenção no aluguel',
-  html: `
-    <h1 class="abs t-l ttl" style="${S(120, 96, 1500)}">Pontos de atenção no aluguel</h1>
-    ${[['users', 'O apartamento depende de inquilino', 'Mês sem inquilino ou aluguel atrasado: a parcela, o condomínio e o IPTU continuam com a gente.', 'r'],
-       ['landmark', 'Duas parcelas ao mesmo tempo', 'A do apartamento e a da casa: o banco olha a renda pras duas. E o FGTS e o Minha Casa Minha Vida têm restrição pra quem já tem imóvel no nome; vale ver no nome de quem fica cada um.', ''],
-       ['receipt', 'O aluguel entra no imposto de renda', 'Aluguel recebido de pessoa física vai pro carnê-leão, todo mês.', '']].map((x, i) =>
-      `<div class="abs note ${x[3]} at at${i}" style="${S(120, 270 + i * 220, 1560)};display:flex;gap:30px;align-items:flex-start">${G.ic(x[0], '', 'width:56px;height:56px;flex:0 0 56px;stroke-width:1.5')}<div><div class="t-m" style="font-size:38px"><b>${x[1]}</b></div><div class="t-b dim2" style="margin-top:8px">${x[2]}</div></div></div>`).join('')}
-  `,
-  build(B) {
-    B.enter((t) => { A.title(t, '.ttl', 0); gsap.set('.at', { autoAlpha: 0 }); }, ['Três cuidados que valem pro C e pro D:']);
-    const n = [['Um: o aluguel depende de ter inquilino. Se ficar um mês vazio, ou se o inquilino atrasar, a parcela, o condomínio e o IPTU continuam com a gente.'],
-      ['Dois: no C e no D a gente fica com duas parcelas, a do apartamento e a da casa, e o banco olha a renda pras duas.', 'E o FGTS e o Minha Casa Minha Vida têm restrição pra quem já tem imóvel no nome, então vale ver no nome de quem fica cada um.'],
-      ['Três: o aluguel recebido de pessoa física entra no imposto de renda, pelo carnê-leão, todo mês.']];
-    ['depende de inquilino', 'duas parcelas', 'imposto do aluguel'].forEach((l, i) => B.beat(l, (t) => { A.rise(t, '.at' + i, 0, { x: 30, y: 0 }); if (i > 0) A.dim(t, B.qa('.at').slice(0, i), 0.1, { to: 0.4 }); }, n[i]));
   },
 });
 
 /* ---------------- os quatro, lado a lado (com o D em destaque) ---------------- */
 const AL_COLS = [['A', 'vender rápido', 520, ''], ['B', 'morar 1 ano', 850, ''], ['C', 'morar 1 ano e alugar', 1180, 'violet'], ['D', 'alugar logo', 1510, 'violet']];
 const AL_ROWS = [
-  [G.key('casa', 38), 'Chave da casa', [['1º de jan/28'], ['1º de jan/29'], ['1º de mar/28'], ['<span class="mk">1º de ago/27</span>']]],
-  [G.ic('building-2', '', 'width:36px;height:36px'), 'O apartamento', [['vendido', 'ago/27'], ['vendido', 'ago/28'], ['alugado', 'desde abr/28'], ['alugado', 'desde abr/27']]],
+  [G.key('casa', 38), 'Chave da casa', [['jan/28'], ['jan/29'], ['mai/28'], ['<span class="mk">ago/27</span>']]],
+  [G.ic('building-2', '', 'width:36px;height:36px'), 'O apartamento', [['vendido', 'ago/27'], ['vendido', 'ago/28'], ['alugado', 'desde jun/28'], ['alugado', 'desde abr/27']]],
   [G.ic('banknote', '', 'width:36px;height:36px'), 'O dinheiro', [['R$ 80 mil', 'de uma vez'], ['R$ 80 mil', 'de uma vez'], ['aluguel', 'todo mês'], ['aluguel', 'todo mês']]],
 ];
 scene({
@@ -356,7 +401,7 @@ scene({
       A.rise(t, B.qa('.hd'), 0.5, { st: 0.1, y: 20 }); A.draw(t, '.hl', 0.8, { d: 0.9 });
       gsap.set('.rk,.cv,.df', { autoAlpha: 0 });
     }, ['Pra fechar, os quatro lado a lado: a dupla da venda e a dupla do aluguel.']);
-    const n = [['Chave da casa: janeiro de 2028 no A, janeiro de 2029 no B, março de 2028 no C e agosto de 2027 no D.'],
+    const n = [['Chave da casa: janeiro de 2028 no A, janeiro de 2029 no B, maio de 2028 no C e agosto de 2027 no D.'],
       ['O apartamento: no A e no B ele é vendido; no C e no D ele fica com a gente, alugado.'],
       ['E o dinheiro: na venda, R$ 80 mil de uma vez; no aluguel, uma renda todo mês.']];
     ['chave da casa', 'o apartamento', 'o dinheiro'].forEach((l, i) => B.beat(l, (t) => { A.rise(t, B.qa('.r' + i), 0, { st: 0.08, y: 24 }); A.draw(t, '.rl' + i, 0.2, { d: 0.8 }); }, n[i]));

@@ -32,6 +32,7 @@ head = f'''ROTEIRO — APRESENTAÇÃO EM HTML (Apto 501, Bloco 4, Porto Aurora)
 
 COMO ABRIR
 - Abra "Apresentação Leilão.html" no notebook, no Chrome ou no Edge. Funciona sem internet.
+  (Num clone do repositório, abra o index.html da pasta: é a mesma apresentação.)
 - Aperte F pra tela cheia (F de novo, ou Esc, pra sair).
 
 COMO PASSAR
@@ -41,10 +42,14 @@ COMO PASSAR
 - Home volta pro começo; End vai pro fim.
 - N: mostra as suas falas do passo atual numa caixa por cima (aperte de novo pra esconder).
 - M: abre o índice de folhas, pra pular direto pra uma parte.
+- Régua na margem direita: um risquinho por folha, agrupados por etapa (1, 2, 3).
+  Passar o mouse mostra o nome da folha; clicar pula pra ela, já tocando a entrada.
 - B (ou a tecla ponto): tela preta, pra pausar e conversar. Aperte de novo pra voltar.
 - Etiquetas com §: clicar abre o texto da lei. Clicar fora fecha.
 - Etapa 2, folha "As oito dúvidas": clicar numa dúvida pula direto pra ela.
 - Etapa 3, folha "Os números": dá pra arrastar a barrinha "E se a venda for por...?".
+- Etapa 3, folha "Plano D, mês a mês", último passo: a barrinha "E se a casa vier depois?"
+  empurra a compra da casa pra frente, até a chave em jul/28. Voltar um passo a zera.
 - O "#" de cada passo abaixo é o endereço dele: abrir o arquivo com #NN no fim do
   endereço começa direto naquele passo.
 
